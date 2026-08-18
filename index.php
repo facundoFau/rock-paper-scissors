@@ -28,6 +28,16 @@ $computerBackground = $computerMove ? "url('images/{$computerMove}.png')" : "non
 <body>
     <section class="game">
         <div class="title">Rock Paper Scissor</div>
+        <div class="score">  
+            <div class="playerScore" style="background-image: <?php echo $playerBackground; ?>">
+                <h2>Player</h2>
+                <p class="p-count count"><?php echo $_SESSION['player_score'] ?? 0; ?></p>
+            </div>       
+            <div class="computerScore" style="background-image: <?php echo $computerBackground; ?>">
+                <h2>Computer</h2>
+                <p class="c-count count"><?php echo $_SESSION['computer_score'] ?? 0; ?></p>
+            </div>
+        </div>
     </section>
 </body>
 </html>
