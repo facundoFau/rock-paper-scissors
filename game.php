@@ -74,5 +74,9 @@ class Game
             $this->computerScore++;
         }
     }
-
+    public function reload()
+    {
+        session_destroy();
+        header("Location: index.php");
+    }
 }
