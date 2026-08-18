@@ -1,0 +1,37 @@
+/* styles.css */
+
+/* universal selector - Applies to whole document */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url("images/bg.jpg");
+    font-size: 1em;
+    font-family: Arial, Helvetica, sans-serif;
+    color: red;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* To center everything in game, and give it a readable panel
+   so it stands out against the busy background image */
+.game {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 2em 2.5em;
+    border-radius: 1em;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    max-width: 560px;
+    width: 90%;
+}
