@@ -114,3 +114,19 @@
 .reload:hover {
     background-color: #1b5e20;
 }
+
+/* Responsive Design */
+@media screen and (max-width: 612px) {
+    .score {
+        display: block;
+    }
+
+    .playerScore, .computerScore {
+        width: 100%;
+        margin: 0.5em 0;
+    }
+
+    .computerScore, .computerScore h2, .computerScore p {
+        transform: none;
+    }
+}
