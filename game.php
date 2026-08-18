@@ -41,4 +41,28 @@ class Game
         $_SESSION['result'] = $result;
 
     }
+        private function generateComputerMove()
+    {
+        $moves = ['rock', 'paper', 'scissors'];
+        return $moves[array_rand($moves)];
+    }
+
+    private function determineWinner($playerMove, $computerMove)
+    {
+        if ($playerMove === $computerMove) {
+            return "It's a draw!";
+        }
+
+        $winningMoves = [
+            'rock' => 'scissors',
+            'paper' => 'rock',
+            'scissors' => 'paper',
+        ];
+
+        if ($winningMoves[$playerMove] === $computerMove) {
+            return "Player wins!";
+        } else {
+            return "Computer wins!";
+        }
+    }
 }
