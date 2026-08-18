@@ -38,6 +38,15 @@ $computerBackground = $computerMove ? "url('images/{$computerMove}.png')" : "non
                 <p class="c-count count"><?php echo $_SESSION['computer_score'] ?? 0; ?></p>
             </div>
         </div>
+        <div class="move">Choose your move</div>
+        <div class="movesleft">Moves Left: <?php echo $_SESSION['moves_left'] ?? 10; ?></div>
+        <form method="post" action="index.php">
+            <div class="options">
+                <button class="move" name="move" value="rock">Rock</button>
+                <button class="move" name="move" value="paper">Paper</button>
+                <button class="move" name="move" value="scissors">Scissors</button>    
+            </div>
+        </form>
     </section>
 </body>
 </html>
