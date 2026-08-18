@@ -1,0 +1,33 @@
+<?php
+require 'game.php';
+$game = new Game();
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (isset($_POST['move'])) {
+        $game->play($_POST['move']);
+    } elseif (isset($_POST['action']) && $_POST['action'] === 'reload') {
+        $game->reload();
+    }
+}
+
+$playerMove = $_SESSION['player_move'] ?? '';
+$computerMove = $_SESSION['computer_move'] ?? '';
+
+$playerBackground = $playerMove ? "url('images/{$playerMove}.png')" : "none";
+$computerBackground = $computerMove ? "url('images/{$computerMove}.png')" : "none";
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Rock Paper Scissor</title>
+</head>
+<body>
+    <section class="game">
+        <div class="title">Rock Paper Scissor</div>
+    </section>
+</body>
+</html>
