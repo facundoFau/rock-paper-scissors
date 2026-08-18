@@ -56,3 +56,21 @@
 .c-count {
     color: orange;
 }
+
+/* 3.Choose your move */
+.move {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* 4.Number of moves left before game ends */
+.movesleft, .result {
+    margin-top: 1em;
+    background-color: orange;
+    padding: 0.6em 2em;
+    color: white;
+    border: 3px dashed red;
+    border-radius: 0.5em;
+    font-weight: bold;
+    font-size: 1.1em;
+    text-align: center;
+}
