@@ -19,5 +19,26 @@ class Game
         $_SESSION['result'] = $_SESSION['result'] ?? 'Who wins?';
     }
 
+    public function play($playerMove)
+    {
+        if ($this->movesLeft <= 0) {
+        $_SESSION['result'] = "Game Over! Out of 10 moves, you won {$this->playerScore}; Computer won {$this->computerScore}; Tie " . (10 - $this->playerScore - $this->computerScore);
+        return;
+    }
 
+        $this->playerMove = $playerMove;
+        $this->computerMove = $this->generateComputerMove();
+        $result = $this->determineWinner($this->playerMove, $this->computerMove);
+
+        $this->updateScores($result);
+        $this->movesLeft--;
+
+        $_SESSION['player_score'] = $this->playerScore;
+        $_SESSION['computer_score'] = $this->computerScore;
+        $_SESSION['moves_left'] = $this->movesLeft;
+        $_SESSION['player_move'] = $this->playerMove;
+        $_SESSION['computer_move'] = $this->computerMove;
+        $_SESSION['result'] = $result;
+
+    }
 }
