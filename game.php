@@ -65,4 +65,14 @@ class Game
             return "Computer wins!";
         }
     }
+
+        private function updateScores($result)
+    {
+        if ($result === "Player wins!") {
+            $this->playerScore++;
+        } elseif ($result === "Computer wins!") {
+            $this->computerScore++;
+        }
+    }
+
 }
