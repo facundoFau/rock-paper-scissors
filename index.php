@@ -47,6 +47,10 @@ $computerBackground = $computerMove ? "url('images/{$computerMove}.png')" : "non
                 <button class="move" name="move" value="scissors">Scissors</button>    
             </div>
         </form>
+        <div class="result"><?php echo $_SESSION['result'] ?? '';?></div>
+        <form method="post" action="index.php">
+            <button class="reload" name="action" value="reload">Reload</button>
+        </form>
     </section>
 </body>
 </html>
